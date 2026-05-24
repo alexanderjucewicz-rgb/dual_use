@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VULTURES — Drone Intelligence Module</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ── LOGIN OVERLAY ────────────────────────────────────── -->
+<div id="login-overlay">
+  <div class="login-card">
+    <span class="login-brand">VULTURES</span>
+    <span class="login-tagline-sm">Drone Intelligence Module</span>
+    <h2 class="login-title">Zaloguj się<br>do platformy</h2>
+    <div class="form-group">
+      <label for="login-email">Email</label>
+      <input type="text" id="login-email" placeholder="demo@vultures.ai" autocomplete="off" />
+    </div>
+    <div class="form-group">
+      <label for="login-password">Hasło</label>
+      <input type="password" id="login-password" placeholder="••••••••" autocomplete="off" />
+    </div>
+    <button class="btn btn-primary login-submit" onclick="doLogin()">Zaloguj się</button>
+    <div class="login-hint">Demo: użyj dowolnych danych</div>
+  </div>
+</div>
+
+<!-- ── FIXED HEADER ─────────────────────────────────────── -->
+<header id="site-header">
+  <div class="header-inner">
+    <a class="logo" href="#">
+      <span class="logo-name">VULTURES</span>
+      <span class="logo-tagline">Drone Intelligence Module</span>
+    </a>
+
+    <nav class="nav-links" id="nav-links">
+      <a href="#" class="nav-link">O nas</a>
+      <a href="#" class="nav-link">Technologia</a>
+      <a href="#" class="nav-link">Kadra</a>
+      <a href="#" class="nav-link">Case Studies</a>
+      <a href="#" class="nav-link nav-link-pill">VULTURES DEFENCE</a>
+      <a href="#" class="nav-link">Kontakt</a>
+    </nav>
+
+    <div class="header-right">
+      <div class="header-badge">
+        <span class="badge-dot"></span>
+        System online
+      </div>
+      <button class="nav-hamburger" aria-label="Menu" id="nav-hamburger">
+        <svg width="18" height="14" viewBox="0 0 18 14" fill="none">
+          <rect width="18" height="1.5" rx="1" fill="currentColor"/>
+          <rect y="6" width="13" height="1.5" rx="1" fill="currentColor"/>
+          <rect y="12" width="18" height="1.5" rx="1" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ── HERO ─────────────────────────────────────────────── -->
+<section id="hero">
+  <canvas id="topo-canvas"></canvas>
+  <div class="hero-content">
+    <h1 class="hero-headline">DEFECTS SEEN<br>FROM ABOVE</h1>
+    <p class="hero-sub">Automatyczna analiza inspekcji dronowych infrastruktury krytycznej.</p>
+    <a href="#inspections" class="btn-hero">Rozpocznij inspekcję &rarr;</a>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num" id="stat-inspections">0</div>
+        <div class="hero-stat-label">Inspekcji wykonanych</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num" id="stat-accuracy">0%</div>
+        <div class="hero-stat-label">Skuteczność wykrywania</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num" id="stat-objects">0</div>
+        <div class="hero-stat-label">Obiektów infrastruktury krytycznej</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ──────────────────────────────────────── -->
+<section id="how-it-works">
+  <div class="hiw-header">
+    <div class="section-eyebrow">Jak to działa</div>
+    <h2 class="section-heading">Od lotu do raportu w 4 krokach</h2>
+  </div>
+  <div class="hiw-cards" id="hiw-cards">
+
+    <div class="hiw-card" style="--delay:0ms">
+      <div class="hiw-card-num">01</div>
+      <div class="hiw-card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <div class="hiw-card-title">Lot inspekcyjny</div>
+      <p class="hiw-card-desc">Pilot wykonuje zaplanowany lot nad obiektem rejestrując materiał w paśmie widzialnym, podczerwieni i termowizji.</p>
+    </div>
+
+    <div class="hiw-connector" aria-hidden="true"></div>
+
+    <div class="hiw-card" style="--delay:200ms">
+      <div class="hiw-card-num">02</div>
+      <div class="hiw-card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/>
+          <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+        </svg>
+      </div>
+      <div class="hiw-card-title">Upload materiału</div>
+      <p class="hiw-card-desc">Materiał trafia na platformę VULTURES. System automatycznie grupuje pliki i rozpoznaje typ obiektu.</p>
+    </div>
+
+    <div class="hiw-connector" aria-hidden="true"></div>
+
+    <div class="hiw-card" style="--delay:400ms">
+      <div class="hiw-card-num">03</div>
+      <div class="hiw-card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/>
+          <line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/>
+          <line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/>
+          <line x1="20" y1="9" x2="23" y2="9"/><line x1="1" y1="9" x2="4" y2="9"/>
+        </svg>
+      </div>
+      <div class="hiw-card-title">Analiza AI</div>
+      <p class="hiw-card-desc">Algorytmy analizują każdą klatkę wykrywając anomalie termiczne, degradację strukturalną i odchylenia od normy.</p>
+    </div>
+
+    <div class="hiw-connector" aria-hidden="true"></div>
+
+    <div class="hiw-card" style="--delay:600ms">
+      <div class="hiw-card-num">04</div>
+      <div class="hiw-card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+        </svg>
+      </div>
+      <div class="hiw-card-title">Raport 24h</div>
+      <p class="hiw-card-desc">Klient otrzymuje szczegółowy protokół inspekcji z wykazem anomalii, zaleceniami i priorytetami działań.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── FEATURES ──────────────────────────────────────────── -->
+<section id="features">
+  <div class="features-inner">
+    <div class="section-eyebrow">Platforma</div>
+    <h2 class="section-heading">Technologia która wyprzedza awarie</h2>
+    <div class="features-grid">
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </div>
+        <h3>Od lotu do raportu w 24h</h3>
+        <p>Automatyczna analiza eliminuje tygodnie ręcznego przetwarzania danych. Twój zespół dostaje gotowy raport następnego dnia.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <polyline points="9 12 11 14 15 10"/>
+          </svg>
+        </div>
+        <h3>95% skuteczność wykrywania anomalii</h3>
+        <p>Algorytmy wytrenowane na tysiącach inspekcji wykrywają defekty niewidoczne dla ludzkiego oka — zanim staną się awarią.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+        </div>
+        <h3>Przewiduj awarie zanim wystąpią</h3>
+        <p>Model predykcyjny analizuje trendy degradacji i szacuje ryzyko awarii z wyprzedzeniem do 90 dni. Planuj serwis zanim infrastruktura zawiedzie.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── DEFENCE ───────────────────────────────────────────── -->
+<section id="defence">
+  <div class="defence-inner">
+
+    <div class="defence-text">
+      <div class="section-eyebrow">Sektor obronny</div>
+      <h2 class="defence-title">VULTURES<br>DEFENCE</h2>
+      <p class="defence-subtitle">Platforma dla bezpieczeństwa narodowego</p>
+      <p class="defence-desc">Ta sama technologia która służy firmom inspekcyjnym zasila Steel Sentinel — system analityki infrastruktury krytycznej dla samorządów i Ministerstwa Obrony Narodowej. Dane z tysięcy inspekcji cywilnych budują odporność strategiczną Polski.</p>
+      <ul class="defence-points">
+        <li>
+          <div class="dp-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+              <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+            </svg>
+          </div>
+          Integracja z systemami zarządzania kryzysowego
+        </li>
+        <li>
+          <div class="dp-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          Zgodność z wymogami NATO i MON
+        </li>
+        <li>
+          <div class="dp-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          Dane zostają w Polsce — infrastruktura on-premise
+        </li>
+      </ul>
+      <button class="btn btn-primary" onclick="alert('Wersja dla sektora obronnego dostępna na zapytanie: defence@vultures.ai')">
+        Dowiedz się więcej o VULTURES DEFENCE &rarr;
+      </button>
+    </div>
+
+    <div class="defence-emblem">
+      <div class="defence-emblem-card">
+        <div class="emblem-shield">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <div class="emblem-name">VULTURES<br>DEFENCE</div>
+        <div class="emblem-sub">Steel Sentinel</div>
+        <div class="emblem-desc">Drone Intelligence Module<br>for Critical Infrastructure</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── FORM SECTION ─────────────────────────────────────── -->
+<section id="inspections">
+  <div class="section-inner">
+
+    <div class="page-header">
+      <h2>Nowa inspekcja</h2>
+      <p>Wypełnij dane obiektu, wgraj materiał z drona i wygeneruj raport analityczny.</p>
+    </div>
+
+    <!-- STEPPER -->
+    <div class="stepper" id="stepper">
+      <div class="step-item active" id="step-ind-1">
+        <div class="step-num">1</div>
+        <span class="step-label">Specyfikacja</span>
+      </div>
+      <div class="step-connector" id="conn-1"></div>
+      <div class="step-item" id="step-ind-2">
+        <div class="step-num">2</div>
+        <span class="step-label">Materiał</span>
+      </div>
+      <div class="step-connector" id="conn-2"></div>
+      <div class="step-item" id="step-ind-3">
+        <div class="step-num">3</div>
+        <span class="step-label">Raport</span>
+      </div>
+    </div>
+
+    <!-- ── STEP 1 ───────────────────────────────────────── -->
+    <div class="card fade-in" id="step1">
+      <div class="card-title">Specyfikacja inspekcji</div>
+      <div class="card-subtitle">Podaj podstawowe informacje o obiekcie i zleceniu.</div>
+
+      <div class="form-grid">
+
+        <div class="form-group full">
+          <label for="object-name">Nazwa obiektu</label>
+          <input type="text" id="object-name" placeholder="np. GPZ Stalowa Wola, Most na Sanie" />
+        </div>
+
+        <div class="form-group">
+          <label for="industry">Branża</label>
+          <select id="industry" onchange="onIndustryChange()">
+            <option value="" disabled selected>Wybierz branżę</option>
+            <option value="energy">Energetyka</option>
+            <option value="water">Wodociągi i kanalizacja</option>
+            <option value="telecom">Telekomunikacja</option>
+            <option value="gas">Gazownictwo</option>
+            <option value="transport">Transport i infrastruktura drogowa</option>
+            <option value="rail">Kolej</option>
+            <option value="industry">Przemysł</option>
+            <option value="construction">Budownictwo</option>
+            <option value="agriculture">Rolnictwo</option>
+            <option value="environment">Środowisko i leśnictwo</option>
+            <option value="military">Obiekty wojskowe i dual-use</option>
+            <option value="maritime">Gospodarka morska</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="inspection-date">Data inspekcji</label>
+          <input type="date" id="inspection-date" />
+        </div>
+
+        <div class="form-group full">
+          <label for="object-type">Typ obiektu</label>
+          <select id="object-type" disabled>
+            <option value="" disabled selected>Najpierw wybierz branżę</option>
+          </select>
+          <span class="field-hint">AI automatycznie rozpozna obiekt na materiale — ten wybór służy weryfikacji poprawności analizy.</span>
+        </div>
+
+        <div class="form-group full">
+          <label for="location">Lokalizacja</label>
+          <input type="text" id="location" placeholder="np. Stalowa Wola, woj. podkarpackie, GPS: 50.5793° N, 22.0524° E" />
+        </div>
+
+        <div class="form-group full">
+          <label for="client">Podmiot zlecający</label>
+          <input type="text" id="client" placeholder="np. PGE Dystrybucja S.A., Zarząd Dróg Powiatowych" />
+        </div>
+
+        <div class="form-group full">
+          <div class="toggle-group">
+            <label>Umowa z VULTURES</label>
+            <div class="toggle-wrap">
+              <div class="toggle-label-text">
+                Dane mogą być użyte do trenowania modelu AI
+                <span>Zaznaczenie tej opcji pozwala nam doskonalić dokładność wykrywania anomalii.</span>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" id="consent-toggle" />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="step-nav">
+        <button class="btn btn-primary" onclick="goToStep(2)">
+          Dalej
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ── STEP 2 ───────────────────────────────────────── -->
+    <div class="card fade-in" id="step2">
+      <div class="card-title">Upload materiału inspekcyjnego</div>
+      <div class="card-subtitle">Wgraj zdjęcia, obrazy termowizyjne lub nagrania wideo z drona.</div>
+
+      <div class="upload-zone" id="drop-zone">
+        <input type="file" id="file-input" multiple accept=".jpg,.jpeg,.png,.mp4,.tiff,.tif" />
+        <div class="upload-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/>
+            <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+          </svg>
+        </div>
+        <h3>Przeciągnij pliki tutaj</h3>
+        <p>lub kliknij, aby wybrać z dysku</p>
+        <div class="upload-hint">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          JPG · PNG · TIFF · MP4 &nbsp;|&nbsp; maks. 500 MB
+        </div>
+      </div>
+
+      <div class="thumbnails" id="thumbnails"></div>
+
+      <div class="step-nav space-between">
+        <button class="btn btn-ghost" onclick="goToStep(1)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Wróć
+        </button>
+        <button class="btn btn-primary" id="generate-btn" onclick="generateReport()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+          Generuj raport inspekcji
+        </button>
+      </div>
+    </div>
+
+    <!-- ── STEP 3 ───────────────────────────────────────── -->
+    <div class="card fade-in" id="step3">
+
+      <div class="report-header">
+        <div>
+          <div class="report-label">Raport inspekcji</div>
+          <div class="report-object-name" id="report-object-name">GPZ Stalowa Wola</div>
+        </div>
+        <div>
+          <div class="report-status">
+            <span class="dot"></span>
+            Analiza zakończona
+          </div>
+          <div class="report-meta" id="report-date">—</div>
+        </div>
+      </div>
+
+      <!-- Liczniki -->
+      <div class="stats-row">
+        <div class="stat-card stat-red">
+          <div class="stat-num">1</div>
+          <div class="stat-label">Awarie</div>
+        </div>
+        <div class="stat-card stat-yellow">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Anomalie</div>
+        </div>
+        <div class="stat-card stat-blue">
+          <div class="stat-num">0</div>
+          <div class="stat-label">Zagrożenia</div>
+        </div>
+      </div>
+
+      <!-- Wykryte obiekty -->
+      <div class="report-section">
+        <div class="report-section-title">Wykryte obiekty i anomalie</div>
+        <div class="findings-list">
+
+          <div class="finding-item">
+            <div class="finding-icon warn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            </div>
+            <div class="finding-body">
+              <div class="finding-name">Transformator 110kV — T1</div>
+              <div class="finding-type">Degradacja izolacji termicznej</div>
+              <div class="finding-desc">Wzrost temperatury o +12°C ponad normę eksploatacyjną (52°C przy normie 40°C). Degradacja warstwy izolacyjnej widoczna w spektrum podczerwieni na powierzchni ok. 0,3 m². Ryzyko przebicia izolacji przy obciążeniu powyżej 80% mocy znamionowej — zalecane natychmiastowe odłączenie.</div>
+            </div>
+            <span class="finding-badge badge-critical">Awaria</span>
+          </div>
+
+          <div class="finding-item">
+            <div class="finding-icon warn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            </div>
+            <div class="finding-body">
+              <div class="finding-name">Linia napowietrzna — przęsło nr 4</div>
+              <div class="finding-type">Korozja zacisku uziemiającego</div>
+              <div class="finding-desc">Luźny zacisk uziemiający z widoczną korozją galwaniczną na złączu stalowo-aluminiowym. Szacowana utrata przewodności złącza na poziomie 35–40%. Brak prawidłowego uziemienia zwiększa ryzyko indukcji napięciowej podczas burzy lub awarii sieci.</div>
+            </div>
+            <span class="finding-badge badge-anomaly">Anomalia</span>
+          </div>
+
+          <div class="finding-item">
+            <div class="finding-icon ok">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <div class="finding-body">
+              <div class="finding-name">Linia napowietrzna — przęsła 1–3</div>
+              <div class="finding-type">Brak anomalii</div>
+              <div class="finding-desc">Temperatura przewodów mieści się w normie eksploatacyjnej (max 38°C przy obciążeniu 72%). Brak widocznych uszkodzeń mechanicznych ani śladów korozji na zaciskach. Zwis przewodów zgodny z dokumentacją projektową.</div>
+            </div>
+            <span class="finding-badge badge-ok">Dobry</span>
+          </div>
+
+          <div class="finding-item">
+            <div class="finding-icon ok">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <div class="finding-body">
+              <div class="finding-name">Ogrodzenie stacji — obwód zewnętrzny</div>
+              <div class="finding-type">Brak anomalii</div>
+              <div class="finding-desc">Integralność ogrodzenia potwierdzona na całym obwodzie. Brak uszkodzeń mechanicznych, przetarć ani nielegalnych przejść. Oznaczenia ostrzegawcze czytelne i kompletne — zgodne z normą PN-EN 61936-1.</div>
+            </div>
+            <span class="finding-badge badge-ok">Dobry</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Zalecenia -->
+      <div class="report-section">
+        <div class="report-section-title">Zalecenia</div>
+        <div class="rec-groups">
+
+          <div class="rec-group">
+            <div class="rec-group-title">
+              <span class="rec-dot rec-dot-red"></span>
+              Działania natychmiastowe (do 72h)
+            </div>
+            <ul class="rec-list">
+              <li>Wyłączyć transformator T1 z eksploatacji i zlecić przegląd izolacji przez certyfikowanego technika serwisowego.</li>
+              <li>Wykonać pomiary rezystancji izolacji megaomomierzem i porównać z wartościami bazowymi z protokołu odbioru.</li>
+              <li>Uruchomić transformator rezerwowy jako zastępstwo operacyjne do czasu zakończenia naprawy.</li>
+            </ul>
+          </div>
+
+          <div class="rec-group">
+            <div class="rec-group-title">
+              <span class="rec-dot rec-dot-yellow"></span>
+              Działania planowe (do 30 dni)
+            </div>
+            <ul class="rec-list">
+              <li>Dokręcić i uszczelnić zacisk uziemiający na przęśle nr 4 przy użyciu pasty antykorozyjnej i śrub ze stali nierdzewnej A4.</li>
+              <li>Przeprowadzić inspekcję wszystkich zacisków na całej długości linii pod kątem korozji i luzów mechanicznych.</li>
+              <li>Zaktualizować protokół eksploatacyjny stacji GPZ o wyniki niniejszej inspekcji dronowej.</li>
+            </ul>
+          </div>
+
+          <div class="rec-group">
+            <div class="rec-group-title">
+              <span class="rec-dot rec-dot-blue"></span>
+              Monitoring
+            </div>
+            <ul class="rec-list">
+              <li>Temperatura transformatora T1: pomiary co 6h przy użyciu czujnika wbudowanego lub kamery termowizyjnej do czasu wymiany izolacji.</li>
+              <li>Inspekcja termowizyjna całej linii 110kV: powtórzyć za 14 dni po wykonaniu napraw i porównać z wynikami obecnej inspekcji.</li>
+              <li>Coroczna inspekcja dronowa całej stacji GPZ zgodnie z harmonogramem — kolejna: za 12 miesięcy.</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Footer raportu -->
+      <div class="report-actions">
+        <span class="report-id" id="report-id">VLT-2026-</span>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <button class="btn btn-ghost" onclick="resetForm()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.5"/></svg>
+            Nowa inspekcja
+          </button>
+          <button class="btn btn-primary">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Pobierz PDF raportu
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ────────────────────────────────────────────── -->
+<footer>
+  <span>VULTURES</span> · Drone Intelligence Module · &copy; 2026
+</footer>
+
+<!-- ── SCRIPT ────────────────────────────────────────────── -->
+<script>
+  /* ── Topographic canvas ──────────────────────────────────── */
+  (function () {
+    const canvas = document.getElementById('topo-canvas');
+    const ctx = canvas.getContext('2d');
+    let t = 0;
+
+    function resize() {
+      canvas.width  = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+    }
+
+    function draw() {
+      const W = canvas.width;
+      const H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const numLines  = 30;
+      const spacing   = H / numLines;
+      const totalSpan = H + spacing * 2;
+
+      for (let i = 0; i < numLines + 2; i++) {
+        const baseY = ((i * spacing - t * 0.28) % totalSpan + totalSpan) % totalSpan - spacing;
+        const alpha = 0.055 + (i % 3) * 0.03;
+        ctx.strokeStyle = `rgba(255,255,255,${alpha})`;
+        ctx.lineWidth   = 0.75;
+        ctx.beginPath();
+
+        for (let x = 0; x <= W; x += 3) {
+          const nx = x / W;
+          const y  = baseY
+            + Math.sin(nx * Math.PI * 2.8 + i * 0.85 + t * 0.035) * 38
+            + Math.sin(nx * Math.PI * 6.5 - i * 0.52 - t * 0.022) * 16
+            + Math.sin(nx * Math.PI * 1.2 + i * 1.40 + t * 0.012) * 54
+            + Math.sin(nx * Math.PI * 11  + i * 0.28 - t * 0.048) *  7;
+
+          x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+
+      t++;
+      requestAnimationFrame(draw);
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+    draw();
+  })();
+
+  /* ── Header scroll effect ────────────────────────────────── */
+  window.addEventListener('scroll', () => {
+    document.getElementById('site-header')
+      .classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  /* ── State ───────────────────────────────────────────────── */
+  let currentStep = 1;
+  const uploadedFiles = [];
+
+  /* ── Navigation ──────────────────────────────────────────── */
+  function goToStep(n) {
+    document.getElementById(`step${currentStep}`).style.display = 'none';
+    currentStep = n;
+    const el = document.getElementById(`step${n}`);
+    el.style.display = 'block';
+    el.classList.remove('fade-in');
+    void el.offsetWidth;
+    el.classList.add('fade-in');
+    updateStepper(n);
+    document.getElementById('inspections').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function updateStepper(active) {
+    for (let i = 1; i <= 3; i++) {
+      const item = document.getElementById(`step-ind-${i}`);
+      item.className = 'step-item';
+      if (i < active)  item.classList.add('done');
+      if (i === active) item.classList.add('active');
+    }
+    for (let i = 1; i <= 2; i++) {
+      const conn = document.getElementById(`conn-${i}`);
+      conn.className = 'step-connector' + (i < active ? ' done' : '');
+    }
+  }
+
+  /* ── Generate Report ─────────────────────────────────────── */
+  function generateReport() {
+    const btn = document.getElementById('generate-btn');
+    btn.disabled = true;
+    btn.innerHTML = `
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+           style="animation:spin .8s linear infinite">
+        <line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/>
+        <line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/>
+        <line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/>
+        <line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/>
+        <line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/>
+        <line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/>
+      </svg>
+      Analizuję...`;
+
+    const styleEl = document.createElement('style');
+    styleEl.textContent = '@keyframes spin { to { transform: rotate(360deg); } }';
+    document.head.appendChild(styleEl);
+
+    setTimeout(() => {
+      const objName = document.getElementById('object-name').value || 'Obiekt bez nazwy';
+      const dateVal = document.getElementById('inspection-date').value;
+      const dateStr = dateVal
+        ? new Date(dateVal).toLocaleDateString('pl-PL', { day: '2-digit', month: 'long', year: 'numeric' })
+        : new Date().toLocaleDateString('pl-PL', { day: '2-digit', month: 'long', year: 'numeric' });
+
+      document.getElementById('report-object-name').textContent = objName;
+      document.getElementById('report-date').textContent = dateStr;
+      document.getElementById('report-id').textContent =
+        'VLT-' + new Date().getFullYear() + '-' + String(Math.floor(Math.random() * 9000) + 1000);
+
+      btn.disabled = false;
+      btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Generuj raport inspekcji`;
+
+      goToStep(3);
+    }, 1800);
+  }
+
+  /* ── Reset ───────────────────────────────────────────────── */
+  function resetForm() {
+    document.getElementById('object-name').value = '';
+    document.getElementById('industry').value = '';
+    const objSel = document.getElementById('object-type');
+    objSel.innerHTML = '<option value="" disabled selected>Najpierw wybierz branżę</option>';
+    objSel.disabled = true;
+    document.getElementById('inspection-date').value = '';
+    document.getElementById('location').value = '';
+    document.getElementById('client').value = '';
+    document.getElementById('consent-toggle').checked = false;
+    uploadedFiles.length = 0;
+    document.getElementById('thumbnails').innerHTML = '';
+    goToStep(1);
+  }
+
+  /* ── File Upload ─────────────────────────────────────────── */
+  const dropZone  = document.getElementById('drop-zone');
+  const fileInput = document.getElementById('file-input');
+
+  fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
+
+  dropZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropZone.classList.add('drag-over');
+  });
+
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+
+  dropZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropZone.classList.remove('drag-over');
+    handleFiles(e.dataTransfer.files);
+  });
+
+  function handleFiles(files) {
+    const grid = document.getElementById('thumbnails');
+    Array.from(files).forEach(file => {
+      uploadedFiles.push(file);
+      const item = document.createElement('div');
+      item.className = 'thumb-item';
+
+      if (file.type.startsWith('image/')) {
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(file);
+        item.appendChild(img);
+        const overlay = document.createElement('div');
+        overlay.className = 'thumb-overlay';
+        overlay.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+          <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>`;
+        item.appendChild(overlay);
+      } else {
+        const icon = document.createElement('div');
+        icon.className = 'thumb-file';
+        const ext = file.name.split('.').pop().toUpperCase();
+        icon.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/>
+          <polyline points="13 2 13 9 20 9"/></svg>
+          <span>${ext}<br/>${formatSize(file.size)}</span>`;
+        item.appendChild(icon);
+      }
+      grid.appendChild(item);
+    });
+  }
+
+  function formatSize(bytes) {
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(0) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+  }
+
+  /* ── Cascading dropdowns ─────────────────────────────────── */
+  const OBJECT_TYPES = {
+    energy:       ['Stacja elektroenergetyczna GPZ', 'Linia napowietrzna 110kV+', 'Linia napowietrzna SN 15kV', 'Transformator SN/nN', 'Elektrownia / elektrociepłownia'],
+    water:        ['Rurociąg przesyłowy', 'Przepompownia', 'Zbiornik retencyjny', 'Oczyszczalnia ścieków'],
+    telecom:      ['Wieża telekomunikacyjna', 'Maszt antenowy', 'Stacja bazowa BTS'],
+    gas:          ['Gazociąg wysokiego ciśnienia', 'Stacja redukcyjno-pomiarowa', 'Zbiornik gazu'],
+    transport:    ['Most / wiadukt', 'Tunel drogowy', 'Węzeł autostradowy', 'Nawierzchnia drogi'],
+    rail:         ['Most kolejowy', 'Infrastruktura torowa', 'Tunel kolejowy'],
+    industry:     ['Komin przemysłowy', 'Zbiornik technologiczny', 'Hala przemysłowa'],
+    construction: ['Dach / elewacja', 'Konstrukcja stalowa', 'Obiekt zabytkowy'],
+    agriculture:  ['Uprawy / pola', 'System nawadniania', 'Silosy / magazyny'],
+    environment:  ['Las / obszar leśny', 'Rzeka / zbiornik wodny', 'Składowisko odpadów'],
+    military:     ['Obiekt wojskowy', 'Infrastruktura graniczna', 'Obiekt dual-use'],
+    maritime:     ['Port / nabrzeże', 'Platforma morska', 'Falochron'],
+  };
+
+  function onIndustryChange() {
+    const industry = document.getElementById('industry').value;
+    const sel = document.getElementById('object-type');
+    sel.innerHTML = '<option value="" disabled selected>Wybierz typ obiektu</option>';
+    (OBJECT_TYPES[industry] || []).forEach(label => {
+      const opt = document.createElement('option');
+      opt.value = label.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, '');
+      opt.textContent = label;
+      sel.appendChild(opt);
+    });
+    sel.disabled = false;
+    sel.value = '';
+  }
+
+  /* ── Login ───────────────────────────────────────────────── */
+  function doLogin() {
+    const overlay = document.getElementById('login-overlay');
+    overlay.style.transition = 'opacity 0.4s ease';
+    overlay.style.opacity = '0';
+    setTimeout(() => { overlay.style.display = 'none'; }, 420);
+  }
+
+  document.addEventListener('keydown', (e) => {
+    const overlay = document.getElementById('login-overlay');
+    if (e.key === 'Enter' && overlay.style.display !== 'none') doLogin();
+  });
+
+  /* ── Count-up animation ──────────────────────────────────── */
+  function animateCount(el, end, suffix, decimals, duration) {
+    const t0 = Date.now();
+    const fmt = n => {
+      if (decimals > 0) return n.toFixed(decimals);
+      const v = Math.floor(n);
+      return v >= 1000 ? v.toLocaleString('en-US') : String(v);
+    };
+    const tick = () => {
+      const p = Math.min((Date.now() - t0) / duration, 1);
+      const ease = 1 - Math.pow(1 - p, 4);
+      el.textContent = fmt(ease * end) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+      else el.textContent = fmt(end) + suffix;
+    };
+    requestAnimationFrame(tick);
+  }
+
+  (function () {
+    const heroStats = document.querySelector('.hero-stats');
+    if (!heroStats) return;
+    let fired = false;
+    new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting && !fired) {
+        fired = true;
+        animateCount(document.getElementById('stat-inspections'), 2847, '',  0, 2200);
+        animateCount(document.getElementById('stat-accuracy'),    94.3, '%', 1, 2000);
+        animateCount(document.getElementById('stat-objects'),     31,   '',  0, 1600);
+      }
+    }, { threshold: 0.4 }).observe(heroStats);
+  })();
+
+  /* ── How it works — staggered cards ─────────────────────── */
+  (function () {
+    const container = document.getElementById('hiw-cards');
+    if (!container) return;
+    const cards = container.querySelectorAll('.hiw-card');
+    new IntersectionObserver((entries, obs) => {
+      if (entries[0].isIntersecting) {
+        obs.disconnect();
+        cards.forEach((card, i) => setTimeout(() => card.classList.add('visible'), i * 200));
+      }
+    }, { threshold: 0.2 }).observe(container);
+  })();
+
+  /* ── Init ────────────────────────────────────────────────── */
+  document.getElementById('inspection-date').valueAsDate = new Date();
+</script>
+
+</body>
+</html>
